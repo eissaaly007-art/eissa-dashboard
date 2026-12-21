@@ -443,3 +443,238 @@ body {
 ::-webkit-scrollbar-track { background: var(--bg-primary); }
 ::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--neon-purple); }
+
+/* ===== Tabs ===== */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 2rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+.tab {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  color: var(--text-secondary);
+  padding: 0.7rem 1.3rem;
+  border-radius: 12px 12px 0 0;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tab:hover {
+  color: var(--text-primary);
+  border-color: var(--neon-cyan);
+}
+
+.tab.active {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(180, 0, 255, 0.15));
+  color: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 20px var(--border-glow);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ===== Delete Button ===== */
+.account-delete {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  background: rgba(255, 0, 170, 0.15);
+  border: 1px solid var(--neon-pink);
+  color: var(--neon-pink);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.account-delete:hover {
+  background: var(--neon-pink);
+  color: #000;
+  box-shadow: 0 0 15px var(--neon-pink);
+}
+
+/* ===== Token Card ===== */
+.token-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: 16px;
+  padding: 1.3rem;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.token-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.token-card:hover {
+  border-color: var(--neon-purple);
+  box-shadow: 0 0 25px rgba(180, 0, 255, 0.4);
+  transform: translateY(-3px);
+}
+
+.token-card:hover::before {
+  opacity: 1;
+}
+
+.token-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.8rem;
+}
+
+.token-service {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.token-type {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.type-API-Token {
+  background: rgba(0, 240, 255, 0.15);
+  color: var(--neon-cyan);
+  border: 1px solid var(--neon-cyan);
+}
+
+.type-API-Key {
+  background: rgba(0, 255, 136, 0.15);
+  color: var(--neon-green);
+  border: 1px solid var(--neon-green);
+}
+
+.type-Secret {
+  background: rgba(180, 0, 255, 0.15);
+  color: var(--neon-purple);
+  border: 1px solid var(--neon-purple);
+}
+
+.type-Password {
+  background: rgba(255, 234, 0, 0.15);
+  color: var(--neon-yellow);
+  border: 1px solid var(--neon-yellow);
+}
+
+.type-Webhook {
+  background: rgba(255, 0, 170, 0.15);
+  color: var(--neon-pink);
+  border: 1px solid var(--neon-pink);
+}
+
+.token-value {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.08);
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  margin: 0.5rem 0;
+  word-break: break-all;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.token-value:hover {
+  background: rgba(0, 240, 255, 0.15);
+}
+
+.token-value.hidden {
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+}
+
+.token-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.token-info div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.neon-cyan {
+  color: var(--neon-cyan);
+}
+
+.neon-purple {
+  color: var(--neon-purple);
+}
+
+/* ===== Modal Dynamic ===== */
+.modal-body input,
+.modal-body select,
+.modal-body textarea {
+  padding: 0.8rem 1rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-glow);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  font-family: 'Cairo', sans-serif;
+}
+
+.modal-body input:focus,
+.modal-body select:focus,
+.modal-body textarea:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 15px var(--border-glow);
+}
+
+.modal-body textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* ===== Mobile Tabs ===== */
+@media (max-width: 768px) {
+  .tabs {
+    padding: 1rem 1rem 0;
+  }
+  .tab {
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+  }
+}
