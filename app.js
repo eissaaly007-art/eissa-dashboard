@@ -19,6 +19,21 @@ const modal = $('modal');
 const modalBody = $('modalBody');
 const modalTitle = $('modalTitle');
 
+// ===== أمان: escape HTML =====
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeAttr(str) {
+  return escapeHtml(str).replace(/`/g, '&#96;');
+}
+
 // ===== التابات =====
 function switchTab(tab) {
   currentTab = tab;
@@ -37,23 +52,25 @@ async function loadAccounts() {
   accountsGrid.innerHTML = '<div class="loading">جاري التحميل...</div>';
   try {
     const res = await fetch(`${API_URL}/accounts`);
-    if (!res.ok) throw new Error('فشل التحميل');
-    accounts = await res.json();
-    accounts = accounts.filter(a => a.service && a.service.trim() !== '');
-    renderAccounts();
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    accounts = (Array.isArray(data) ? data : []).filter(a => a.service && a.service.trim() !== '');
+    renderAccounts(searchInput.value);
     updateStats();
   } catch (e) {
-    accountsGrid.innerHTML = `<div class="loading">خطأ: ${e.message}</div>`;
+    console.error(e);
+    accountsGrid.innerHTML = `<div class="loading">خطأ: ${escapeHtml(e.message)}</div>`;
   }
 }
 
 // ===== عرض الحسابات =====
 function renderAccounts(filter = '') {
+  const f = (filter || '').toLowerCase();
   const filtered = accounts.filter(a =>
-    !filter ||
-    a.service?.toLowerCase().includes(filter.toLowerCase()) ||
-    a.email?.toLowerCase().includes(filter.toLowerCase()) ||
-    a.website?.toLowerCase().includes(filter.toLowerCase())
+    !f ||
+    (a.service || '').toLowerCase().includes(f) ||
+    (a.email || '').toLowerCase().includes(f) ||
+    (a.website || '').toLowerCase().includes(f)
   );
 
   if (filtered.length === 0) {
@@ -61,21 +78,32 @@ function renderAccounts(filter = '') {
     return;
   }
 
-  accountsGrid.innerHTML = filtered.map(a => `
-    <div class="account-card">
-      <button class="account-delete" onclick="deleteAccount('${a.id}', '${a.service}')" title="حذف">🗑️</button>
-      <div class="account-header">
-        <div class="account-service">${a.service || '—'}</div>
-        <div class="account-status status-${a.status || 'Active'}">${a.status || 'Active'}</div>
+  accountsGrid.innerHTML = filtered.map(a => {
+    const service = escapeHtml(a.service || '—');
+    const status = escapeHtml(a.status || 'Active');
+    const email = a.email ? `<div>📧 ${escapeHtml(a.email)}</div>` : '';
+    const renewal = a.renewal_date ? `<div>📅 ${escapeHtml(a.renewal_date)}</div>` : '';
+    const cost = a.cost ? `<div class="account-cost">💰 $${escapeHtml(a.cost)}</div>` : '';
+    const website = a.website
+      ? `<div>🌐 <a href="${escapeAttr(a.website)}" target="_blank" rel="noopener">${escapeHtml(a.website)}</a></div>`
+      : '';
+
+    return `
+      <div class="account-card">
+        <button class="account-delete" data-id="${escapeAttr(a.id)}" data-service="${escapeAttr(a.service || '')}" title="حذف">🗑️</button>
+        <div class="account-header">
+          <div class="account-service">${service}</div>
+          <div class="account-status status-${status}">${status}</div>
+        </div>
+        <div class="account-info">
+          ${email}
+          ${renewal}
+          ${cost}
+          ${website}
+        </div>
       </div>
-      <div class="account-info">
-        ${a.email ? `<div>📧 ${a.email}</div>` : ''}
-        ${a.renewal_date ? `<div>📅 ${a.renewal_date}</div>` : ''}
-        ${a.cost ? `<div class="account-cost">💰 $${a.cost}</div>` : ''}
-        ${a.website ? `<div>🌐 <a href="${a.website}" target="_blank" style="color:var(--neon-cyan)">${a.website}</a></div>` : ''}
-      </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 // ===== تحديث الإحصائيات =====
@@ -98,10 +126,11 @@ function updateStats() {
 async function deleteAccount(id, service) {
   if (!confirm(`متأكد إنك عايز تمسح "${service}"؟`)) return;
   try {
-    const res = await fetch(`${API_URL}/delete/${id}`, { method: 'DELETE' });
-    if (!res.ok) throw new Error('فشل الحذف');
+    const res = await fetch(`${API_URL}/delete/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     await loadAccounts();
   } catch (e) {
+    console.error(e);
     alert('في مشكلة في الحذف 😅');
   }
 }
@@ -111,23 +140,25 @@ async function loadTokens() {
   tokensGrid.innerHTML = '<div class="loading">جاري التحميل...</div>';
   try {
     const res = await fetch(`${API_URL}/tokens`);
-    if (!res.ok) throw new Error('فشل التحميل');
-    tokens = await res.json();
-    tokens = tokens.filter(t => t.service && t.service.trim() !== '');
-    renderTokens();
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    tokens = (Array.isArray(data) ? data : []).filter(t => t.service && t.service.trim() !== '');
+    renderTokens(tokenSearchInput.value);
     updateTokenStats();
   } catch (e) {
-    tokensGrid.innerHTML = `<div class="loading">خطأ: ${e.message}</div>`;
+    console.error(e);
+    tokensGrid.innerHTML = `<div class="loading">خطأ: ${escapeHtml(e.message)}</div>`;
   }
 }
 
 // ===== عرض التوكينات =====
 function renderTokens(filter = '') {
+  const f = (filter || '').toLowerCase();
   const filtered = tokens.filter(t =>
-    !filter ||
-    t.service?.toLowerCase().includes(filter.toLowerCase()) ||
-    t.email?.toLowerCase().includes(filter.toLowerCase()) ||
-    t.notes?.toLowerCase().includes(filter.toLowerCase())
+    !f ||
+    (t.service || '').toLowerCase().includes(f) ||
+    (t.email || '').toLowerCase().includes(f) ||
+    (t.notes || '').toLowerCase().includes(f)
   );
 
   if (filtered.length === 0) {
@@ -135,21 +166,37 @@ function renderTokens(filter = '') {
     return;
   }
 
-  tokensGrid.innerHTML = filtered.map(t => `
-    <div class="token-card">
-      <button class="account-delete" onclick="deleteToken('${t.id}', '${t.service}')" title="حذف">🗑️</button>
-      <div class="token-header">
-        <div class="token-service">${t.service || '—'}</div>
-        <div class="token-type type-${(t.token_type || 'API Token').replace(' ', '-')}">${t.token_type || 'API Token'}</div>
+  tokensGrid.innerHTML = filtered.map(t => {
+    const service = escapeHtml(t.service || '—');
+    const typeRaw = t.token_type || 'API Token';
+    const typeClass = escapeAttr(typeRaw.replace(/\s+/g, '-'));
+    const typeLabel = escapeHtml(typeRaw);
+    const tokenVal = escapeHtml(t.token || '');
+    const tokenHtml = t.token
+      ? `<div class="token-value" data-token="${escapeAttr(t.token)}" onclick="toggleToken(this)">${tokenVal}</div>`
+      : '';
+    const email = t.email ? `<div>📧 ${escapeHtml(t.email)}</div>` : '';
+    const notes = t.notes ? `<div>📝 ${escapeHtml(t.notes)}</div>` : '';
+    const website = t.website
+      ? `<div>🌐 <a href="${escapeAttr(t.website)}" target="_blank" rel="noopener">${escapeHtml(t.website)}</a></div>`
+      : '';
+
+    return `
+      <div class="token-card">
+        <button class="account-delete" data-id="${escapeAttr(t.id)}" data-service="${escapeAttr(t.service || '')}" title="حذف">🗑️</button>
+        <div class="token-header">
+          <div class="token-service">${service}</div>
+          <div class="token-type type-${typeClass}">${typeLabel}</div>
+        </div>
+        ${tokenHtml}
+        <div class="token-info">
+          ${email}
+          ${notes}
+          ${website}
+        </div>
       </div>
-      ${t.token ? `<div class="token-value" onclick="toggleToken(this)">${t.token}</div>` : ''}
-      <div class="token-info">
-        ${t.email ? `<div>📧 ${t.email}</div>` : ''}
-        ${t.notes ? `<div>📝 ${t.notes}</div>` : ''}
-        ${t.website ? `<div>🌐 <a href="${t.website}" target="_blank" style="color:var(--neon-cyan)">${t.website}</a></div>` : ''}
-      </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 // ===== تحديث إحصائيات التوكينات =====
@@ -164,33 +211,41 @@ function updateTokenStats() {
 async function deleteToken(id, service) {
   if (!confirm(`متأكد إنك عايز تمسح توكين "${service}"؟`)) return;
   try {
-    const res = await fetch(`${API_URL}/delete-token/${id}`, { method: 'DELETE' });
-    if (!res.ok) throw new Error('فشل الحذف');
+    const res = await fetch(`${API_URL}/delete-token/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     await loadTokens();
   } catch (e) {
+    console.error(e);
     alert('في مشكلة في الحذف 😅');
   }
 }
 
-// ===== إظهار/إخفاء التوكين =====
-function toggleToken(el) {
-  el.classList.toggle('hidden');
-  if (el.classList.contains('hidden')) {
+// ===== إظهار/إخفاء التوكين (مُصلح) =====
+window.toggleToken = function(el) {
+  const isHidden = el.classList.toggle('hidden');
+  if (isHidden) {
     el.textContent = '••••••••••••';
   } else {
-    el.textContent = el.dataset.token || el.textContent;
+    el.textContent = el.dataset.token || '';
   }
-}
+};
 
 // ===== الشات =====
 function addMessage(text, who = 'user') {
   const chat = $('chatMessages');
   const msg = document.createElement('div');
   msg.className = `msg ${who}`;
-  msg.innerHTML = `
-    <div class="msg-avatar">${who === 'user' ? '👤' : '🤖'}</div>
-    <div class="msg-bubble">${text}</div>
-  `;
+
+  const avatar = document.createElement('div');
+  avatar.className = 'msg-avatar';
+  avatar.textContent = who === 'user' ? '👤' : '🤖';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.textContent = text;
+
+  msg.appendChild(avatar);
+  msg.appendChild(bubble);
   chat.appendChild(msg);
   chat.scrollTop = chat.scrollHeight;
   chatHistory.push({ role: who, text });
@@ -205,10 +260,14 @@ async function sendMessage() {
 
   const typing = document.createElement('div');
   typing.className = 'msg bot';
-  typing.innerHTML = `
-    <div class="msg-avatar">🤖</div>
-    <div class="msg-bubble">...</div>
-  `;
+  const tAvatar = document.createElement('div');
+  tAvatar.className = 'msg-avatar';
+  tAvatar.textContent = '🤖';
+  const tBubble = document.createElement('div');
+  tBubble.className = 'msg-bubble';
+  tBubble.textContent = '...';
+  typing.appendChild(tAvatar);
+  typing.appendChild(tBubble);
   $('chatMessages').appendChild(typing);
   $('chatMessages').scrollTop = $('chatMessages').scrollHeight;
 
@@ -217,22 +276,25 @@ async function sendMessage() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+        chatInput: text,
         message: text,
         sessionId: 'eissa-web'
       })
     });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     typing.remove();
     const reply = data.output || data.reply || data.message || data.text || 'تم!';
     addMessage(reply, 'bot');
 
-    if (reply.includes('تم تسجيل') || reply.includes('سجلت') || reply.includes('سجل')) {
+    if (/تم تسجيل|سجلت|سجل|تم الحفظ|أضفت/.test(reply)) {
       setTimeout(() => {
         if (currentTab === 'accounts') loadAccounts();
         else loadTokens();
       }, 1000);
     }
   } catch (e) {
+    console.error(e);
     typing.remove();
     addMessage('في مشكلة في الاتصال 😅 جرب تاني', 'bot');
   }
@@ -302,10 +364,11 @@ async function saveAccount() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
-    if (!res.ok) throw new Error('فشل الحفظ');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     closeModal();
     await loadAccounts();
   } catch (e) {
+    console.error(e);
     alert('في مشكلة في الحفظ 😅');
   }
 }
@@ -329,10 +392,11 @@ async function saveToken() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
-    if (!res.ok) throw new Error('فشل الحفظ');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     closeModal();
     await loadTokens();
   } catch (e) {
+    console.error(e);
     alert('في مشكلة في الحفظ 😅');
   }
 }
@@ -341,7 +405,6 @@ async function saveToken() {
 document.addEventListener('DOMContentLoaded', () => {
   loadAccounts();
 
-  // Tabs
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => switchTab(tab.dataset.tab));
   });
@@ -361,6 +424,19 @@ document.addEventListener('DOMContentLoaded', () => {
   searchInput.addEventListener('input', e => renderAccounts(e.target.value));
   tokenSearchInput.addEventListener('input', e => renderTokens(e.target.value));
 
+  // Event delegation للحذف (أأمن من inline onclick)
+  accountsGrid.addEventListener('click', e => {
+    const btn = e.target.closest('.account-delete');
+    if (!btn) return;
+    deleteAccount(btn.dataset.id, btn.dataset.service);
+  });
+
+  tokensGrid.addEventListener('click', e => {
+    const btn = e.target.closest('.account-delete');
+    if (!btn) return;
+    deleteToken(btn.dataset.id, btn.dataset.service);
+  });
+
   $('clearChat').addEventListener('click', () => {
     $('chatMessages').innerHTML = `
       <div class="msg bot">
@@ -369,5 +445,10 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
     chatHistory = [];
+  });
+
+  // إغلاق المودال بالضغط على الخلفية
+  modal.addEventListener('click', e => {
+    if (e.target === modal) closeModal();
   });
 });
