@@ -19,11 +19,16 @@
   font-family: 'Cairo', sans-serif;
 }
 
+html, body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 body {
   background: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
-  overflow-x: hidden;
   position: relative;
 }
 
@@ -187,13 +192,13 @@ body {
   z-index: 1;
 }
 
-/* ===== Account Card (مُصلح) ===== */
+/* ===== Account Card ===== */
 .account-card {
   background: var(--bg-card);
   border: 1px solid var(--border-glow);
   border-radius: 16px;
   padding: 1.3rem;
-  padding-left: 3.2rem; /* مساحة لزر الحذف على اليسار */
+  padding-left: 3.2rem;
   transition: all 0.3s;
   position: relative;
   overflow: hidden;
@@ -298,7 +303,7 @@ body {
   font-weight: 700;
 }
 
-/* ===== Delete Button (مُصلح) ===== */
+/* ===== Delete Button ===== */
 .account-delete {
   position: absolute;
   top: 0.8rem;
@@ -459,9 +464,6 @@ body {
 .token-info a:hover {
   text-decoration: underline;
 }
-
-.neon-cyan { color: var(--neon-cyan); }
-.neon-purple { color: var(--neon-purple); }
 
 /* ===== Chat ===== */
 .chat-section {
@@ -685,7 +687,40 @@ body {
   .msg-bubble { max-width: 85%; }
   .tabs { padding: 1rem 1rem 0; }
   .tab { padding: 0.6rem 1rem; font-size: 0.85rem; }
-  .account-card, .token-card { padding-left: 3rem; }
+  .account-card, .token-card {
+    padding: 1rem;
+    padding-left: 3rem;
+    overflow: visible;
+  }
+  .account-info div, .token-info div {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    line-height: 1.5;
+  }
+  .account-info a, .token-info a {
+    word-break: break-all;
+    overflow-wrap: anywhere;
+  }
+  .account-header, .token-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .account-service, .token-service {
+    font-size: 1rem;
+    flex: 1 1 100%;
+  }
+  .account-status, .token-type {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.6rem;
+  }
+  .account-delete {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+    top: 0.6rem;
+    left: 0.6rem;
+  }
 }
 
 ::-webkit-scrollbar { width: 8px; }
