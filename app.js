@@ -1,6 +1,7 @@
 // ===== الإعدادات =====
-const API_URL = 'https://eissa-api.workers.dev'; // هنغيره لما نعمل Worker
-const USE_MOCK = true; // مؤقتاً لحد ما نربط الـ API
+const WEBHOOK_URL = 'https://new-eissa-my-n8n-automation.hf.space/webhook/chat';
+const API_URL = ''; // هيتم ملؤه بعد عمل Cloudflare Worker
+const USE_MOCK = true; // مؤقتاً لحد ما نربط Notion API
 
 // ===== بيانات تجريبية =====
 const MOCK_ACCOUNTS = [
@@ -84,7 +85,6 @@ function updateStats() {
   $('statTotal').textContent = accounts.length;
   $('statActive').textContent = accounts.filter(a => a.status === 'Active').length;
 
-  // تجديد قريب (خلال 30 يوم)
   const soon = accounts.filter(a => {
     if (!a.renewal_date) return false;
     const diff = new Date(a.renewal_date) - new Date();
@@ -92,7 +92,6 @@ function updateStats() {
   }).length;
   $('statSoon').textContent = soon;
 
-  // إجمالي التكلفة
   const total = accounts.reduce((s, a) => s + (Number(a.cost) || 0), 0);
   $('statCost').textContent = `$${total.toFixed(2)}`;
 }
@@ -118,20 +117,43 @@ async function sendMessage() {
   input.value = '';
   addMessage(text, 'user');
 
-  // رد تجريبي (لحد ما نربط n8n)
-  setTimeout(() => {
-    addMessage(`تمام يا باشا! استلمت: "${text}" — هسجلها قريب. 🚀`, 'bot');
-  }, 600);
+  // رسالة "جاري الكتابة"
+  const typing = document.createElement('div');
+  typing.className = 'msg bot';
+  typing.innerHTML = `
+    <div class="msg-avatar">🤖</div>
+    <div class="msg-bubble">...</div>
+  `;
+  $('chatMessages').appendChild(typing);
+  $('chatMessages').scrollTop = $('chatMessages').scrollHeight;
+
+  try {
+    const res = await fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: text,
+        sessionId: 'eissa-web'
+      })
+    });
+    const data = await res.json();
+    typing.remove();
+    const reply = data.output || data.reply || data.message || data.text || 'تم!';
+    addMessage(reply, 'bot');
+
+    // لو الـ AI سجّل حساب، حدّث القائمة
+    if (reply.includes('تم تسجيل') || reply.includes('سجلت')) {
+      loadAccounts();
+    }
+  } catch (e) {
+    typing.remove();
+    addMessage('في مشكلة في الاتصال 😅 جرب تاني', 'bot');
+  }
 }
 
 // ===== Modal =====
-function openModal() {
-  modal.classList.add('active');
-}
-
-function closeModal() {
-  modal.classList.remove('active');
-}
+function openModal() { modal.classList.add('active'); }
+function closeModal() { modal.classList.remove('active'); }
 
 async function saveAccount() {
   const data = {
@@ -148,14 +170,10 @@ async function saveAccount() {
     return;
   }
 
-  // مؤقتاً: ضيف في المصفوفة
   accounts.push(data);
   renderAccounts();
   updateStats();
   closeModal();
-
-  // لو API شغال
-  // await fetch(`${API_URL}/accounts`, { method: 'POST', body: JSON.stringify(data) });
 }
 
 // ===== Event Listeners =====
