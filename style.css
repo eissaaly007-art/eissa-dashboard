@@ -27,7 +27,6 @@ body {
   position: relative;
 }
 
-/* خلفية فسفورية */
 .bg-glow {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
@@ -39,19 +38,17 @@ body {
   z-index: 0;
 }
 
-/* Header */
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 2rem;
-  position: relative;
-  z-index: 1;
   border-bottom: 1px solid var(--border-glow);
   background: rgba(10, 10, 26, 0.8);
   backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
+  z-index: 10;
 }
 
 .logo {
@@ -114,7 +111,6 @@ body {
   box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
 }
 
-/* Stats */
 .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -155,7 +151,6 @@ body {
   margin-top: 0.3rem;
 }
 
-/* Search */
 .search-bar {
   padding: 0 2rem 1.5rem;
   position: relative;
@@ -179,7 +174,6 @@ body {
   box-shadow: 0 0 20px var(--border-glow);
 }
 
-/* Accounts Grid */
 .accounts-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -283,7 +277,6 @@ body {
   font-weight: 700;
 }
 
-/* Chat */
 .chat-section {
   margin: 1rem 2rem 2rem;
   background: var(--bg-card);
@@ -366,7 +359,6 @@ body {
   box-shadow: 0 0 15px var(--border-glow);
 }
 
-/* Modal */
 .modal {
   display: none;
   position: fixed;
@@ -435,7 +427,6 @@ body {
   grid-column: 1 / -1;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .header { padding: 1rem; }
   .logo-text { font-size: 1.1rem; }
@@ -448,7 +439,6 @@ body {
   .msg-bubble { max-width: 85%; }
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg-primary); }
 ::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 4px; }
