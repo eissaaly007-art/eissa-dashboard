@@ -1,27 +1,7 @@
 // ===== الإعدادات =====
 const WEBHOOK_URL = 'https://new-eissa-my-n8n-automation.hf.space/webhook/chat';
-const API_URL = ''; // هيتم ملؤه بعد عمل Cloudflare Worker
-const USE_MOCK = true; // مؤقتاً لحد ما نربط Notion API
-
-// ===== بيانات تجريبية =====
-const MOCK_ACCOUNTS = [
-  {
-    service: 'Netflix',
-    email: 'test@example.com',
-    status: 'Active',
-    renewal_date: '2026-08-01',
-    cost: 15.99,
-    website: 'https://netflix.com'
-  },
-  {
-    service: 'Spotify',
-    email: 'test2@example.com',
-    status: 'Active',
-    renewal_date: '2026-09-01',
-    cost: 9.99,
-    website: 'https://spotify.com'
-  }
-];
+const API_URL = 'https://eissa-api-worker.eissaaly007.workers.dev';
+const USE_MOCK = false;
 
 // ===== الحالة =====
 let accounts = [];
@@ -38,10 +18,13 @@ async function loadAccounts() {
   grid.innerHTML = '<div class="loading">جاري التحميل...</div>';
   try {
     if (USE_MOCK) {
-      accounts = MOCK_ACCOUNTS;
+      accounts = [];
     } else {
       const res = await fetch(`${API_URL}/accounts`);
+      if (!res.ok) throw new Error('فشل التحميل');
       accounts = await res.json();
+      // فلترة الصفحات الفاضية
+      accounts = accounts.filter(a => a.service && a.service.trim() !== '');
     }
     renderAccounts();
     updateStats();
@@ -117,7 +100,6 @@ async function sendMessage() {
   input.value = '';
   addMessage(text, 'user');
 
-  // رسالة "جاري الكتابة"
   const typing = document.createElement('div');
   typing.className = 'msg bot';
   typing.innerHTML = `
@@ -142,8 +124,8 @@ async function sendMessage() {
     addMessage(reply, 'bot');
 
     // لو الـ AI سجّل حساب، حدّث القائمة
-    if (reply.includes('تم تسجيل') || reply.includes('سجلت')) {
-      loadAccounts();
+    if (reply.includes('تم تسجيل') || reply.includes('سجلت') || reply.includes('سجل')) {
+      setTimeout(loadAccounts, 1000);
     }
   } catch (e) {
     typing.remove();
@@ -170,10 +152,18 @@ async function saveAccount() {
     return;
   }
 
-  accounts.push(data);
-  renderAccounts();
-  updateStats();
-  closeModal();
+  try {
+    const res = await fetch(`${API_URL}/accounts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error('فشل الحفظ');
+    closeModal();
+    await loadAccounts();
+  } catch (e) {
+    alert('في مشكلة في الحفظ 😅');
+  }
 }
 
 // ===== Event Listeners =====
