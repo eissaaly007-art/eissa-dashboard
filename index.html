@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚡ Eissa's Accounts</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- خلفية فسفورية -->
+<div class="bg-glow"></div>
+
+<!-- Header -->
+<header class="header">
+  <div class="logo">
+    <span class="logo-icon">⚡</span>
+    <span class="logo-text">Eissa's <span class="neon">Accounts</span></span>
+  </div>
+  <div class="header-actions">
+    <button class="btn-icon" id="refreshBtn" title="تحديث">🔄</button>
+    <button class="btn-neon" id="addBtn">+ حساب جديد</button>
+  </div>
+</header>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="stat-card">
+    <div class="stat-value" id="statTotal">0</div>
+    <div class="stat-label">كل الحسابات</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value neon-green" id="statActive">0</div>
+    <div class="stat-label">Active</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value neon-yellow" id="statSoon">0</div>
+    <div class="stat-label">تجديد قريب</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value neon-pink" id="statCost">$0</div>
+    <div class="stat-label">إجمالي شهري</div>
+  </div>
+</section>
+
+<!-- Search -->
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="🔍 ابحث عن خدمة، إيميل، أو موقع...">
+</div>
+
+<!-- Accounts Grid -->
+<section class="accounts-grid" id="accountsGrid">
+  <div class="loading">جاري التحميل...</div>
+</section>
+
+<!-- Chat -->
+<section class="chat-section">
+  <div class="chat-header">
+    <span>💬 شات مع زكي</span>
+    <button class="btn-icon" id="clearChat">🗑️</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">
+      <div class="msg-avatar">🤖</div>
+      <div class="msg-bubble">أهلاً يا عيسى! 👋 أنا زكي، جاهز نسجل حساباتك؟</div>
+    </div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="اكتب رسالتك...">
+    <button class="btn-neon" id="sendBtn">إرسال</button>
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modalTitle">حساب جديد</h3>
+      <button class="btn-icon" id="closeModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="text" id="fService" placeholder="اسم الخدمة (مثال: Netflix)">
+      <input type="email" id="fEmail" placeholder="الإيميل">
+      <select id="fStatus">
+        <option value="Active">Active</option>
+        <option value="Trial">Trial</option>
+        <option value="Paused">Paused</option>
+        <option value="Canceled">Canceled</option>
+      </select>
+      <input type="date" id="fRenewal" placeholder="تاريخ التجديد">
+      <input type="number" id="fCost" placeholder="التكلفة" step="0.01">
+      <input type="url" id="fWebsite" placeholder="رابط الموقع">
+      <button class="btn-neon" id="saveAccount">حفظ في Notion</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
