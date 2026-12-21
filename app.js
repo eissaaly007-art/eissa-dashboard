@@ -126,12 +126,17 @@ function updateStats() {
 async function deleteAccount(id, service) {
   if (!confirm(`متأكد إنك عايز تمسح "${service}"؟`)) return;
   try {
-    const res = await fetch(`${API_URL}/delete/${encodeURIComponent(id)}`, { method: 'DELETE' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const res = await fetch(`${API_URL}/delete/${encodeURIComponent(id)}`, {
+      method: 'DELETE'
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || data.message || `HTTP ${res.status}`);
+    }
     await loadAccounts();
   } catch (e) {
-    console.error(e);
-    alert('في مشكلة في الحذف 😅');
+    console.error('Delete error:', e);
+    alert(`في مشكلة في الحذف 😅\n${e.message}`);
   }
 }
 
@@ -140,14 +145,20 @@ async function loadTokens() {
   tokensGrid.innerHTML = '<div class="loading">جاري التحميل...</div>';
   try {
     const res = await fetch(`${API_URL}/tokens`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || `HTTP ${res.status}`);
+    }
     const data = await res.json();
     tokens = (Array.isArray(data) ? data : []).filter(t => t.service && t.service.trim() !== '');
     renderTokens(tokenSearchInput.value);
     updateTokenStats();
   } catch (e) {
     console.error(e);
-    tokensGrid.innerHTML = `<div class="loading">خطأ: ${escapeHtml(e.message)}</div>`;
+    const msg = e.message.includes('TOKENS_DB_ID')
+      ? '⚠️ قاعدة بيانات التوكينات مش متضبطة بعد'
+      : `خطأ: ${escapeHtml(e.message)}`;
+    tokensGrid.innerHTML = `<div class="loading">${msg}</div>`;
   }
 }
 
@@ -211,16 +222,21 @@ function updateTokenStats() {
 async function deleteToken(id, service) {
   if (!confirm(`متأكد إنك عايز تمسح توكين "${service}"؟`)) return;
   try {
-    const res = await fetch(`${API_URL}/delete-token/${encodeURIComponent(id)}`, { method: 'DELETE' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const res = await fetch(`${API_URL}/delete-token/${encodeURIComponent(id)}`, {
+      method: 'DELETE'
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || data.message || `HTTP ${res.status}`);
+    }
     await loadTokens();
   } catch (e) {
-    console.error(e);
-    alert('في مشكلة في الحذف 😅');
+    console.error('Delete error:', e);
+    alert(`في مشكلة في الحذف 😅\n${e.message}`);
   }
 }
 
-// ===== إظهار/إخفاء التوكين (مُصلح) =====
+// ===== إظهار/إخفاء التوكين =====
 window.toggleToken = function(el) {
   const isHidden = el.classList.toggle('hidden');
   if (isHidden) {
@@ -424,7 +440,6 @@ document.addEventListener('DOMContentLoaded', () => {
   searchInput.addEventListener('input', e => renderAccounts(e.target.value));
   tokenSearchInput.addEventListener('input', e => renderTokens(e.target.value));
 
-  // Event delegation للحذف (أأمن من inline onclick)
   accountsGrid.addEventListener('click', e => {
     const btn = e.target.closest('.account-delete');
     if (!btn) return;
@@ -447,7 +462,6 @@ document.addEventListener('DOMContentLoaded', () => {
     chatHistory = [];
   });
 
-  // إغلاق المودال بالضغط على الخلفية
   modal.addEventListener('click', e => {
     if (e.target === modal) closeModal();
   });
