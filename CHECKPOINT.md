@@ -4,7 +4,7 @@
 
 ---
 
-## ✅ شغال حالياً (مؤكد)
+## ✅ شغال حالياً
 
 | المكوّن | الحالة | ملاحظات |
 |--------|--------|---------|
@@ -12,7 +12,7 @@
 | Cloudflare Worker API | ✅ شغال | pagination + error handling + validation |
 | Notion DB (accounts) | ✅ شغال | 6 حسابات (Netflix, Spotify) |
 | Notion DB (tokens) | ✅ شغال | `TOKENS_DB_ID` متضبط — فاضي حالياً |
-| n8n Webhook (chat) | ✅ شغال | https://new-eissa-my-n8n-automation.hf.space/webhook/chat |
+| n8n Webhook (chat) | ✅ شغال | كل الـ executions Succeeded |
 
 ### نتيجة /debug
 ```json
