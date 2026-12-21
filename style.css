@@ -29,7 +29,7 @@ body {
 
 .bg-glow {
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
+  inset: 0;
   background:
     radial-gradient(circle at 20% 20%, rgba(0, 240, 255, 0.08), transparent 40%),
     radial-gradient(circle at 80% 80%, rgba(255, 0, 170, 0.08), transparent 40%),
@@ -38,6 +38,7 @@ body {
   z-index: 0;
 }
 
+/* ===== Header ===== */
 .header {
   display: flex;
   justify-content: space-between;
@@ -111,6 +112,7 @@ body {
   box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
 }
 
+/* ===== Stats ===== */
 .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -151,6 +153,7 @@ body {
   margin-top: 0.3rem;
 }
 
+/* ===== Search ===== */
 .search-bar {
   padding: 0 2rem 1.5rem;
   position: relative;
@@ -174,6 +177,7 @@ body {
   box-shadow: 0 0 20px var(--border-glow);
 }
 
+/* ===== Grid ===== */
 .accounts-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -183,11 +187,13 @@ body {
   z-index: 1;
 }
 
+/* ===== Account Card (مُصلح) ===== */
 .account-card {
   background: var(--bg-card);
   border: 1px solid var(--border-glow);
   border-radius: 16px;
   padding: 1.3rem;
+  padding-left: 3.2rem; /* مساحة لزر الحذف على اليسار */
   transition: all 0.3s;
   position: relative;
   overflow: hidden;
@@ -217,6 +223,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 0.5rem;
   margin-bottom: 0.8rem;
 }
 
@@ -224,6 +231,8 @@ body {
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--text-primary);
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .account-status {
@@ -232,6 +241,7 @@ body {
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
+  flex-shrink: 0;
 }
 
 .status-Active {
@@ -270,6 +280,17 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.account-info a {
+  color: var(--neon-cyan);
+  text-decoration: none;
+}
+
+.account-info a:hover {
+  text-decoration: underline;
 }
 
 .account-cost {
@@ -277,6 +298,172 @@ body {
   font-weight: 700;
 }
 
+/* ===== Delete Button (مُصلح) ===== */
+.account-delete {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  background: rgba(255, 0, 170, 0.15);
+  border: 1px solid var(--neon-pink);
+  color: var(--neon-pink);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.account-delete:hover {
+  background: var(--neon-pink);
+  color: #000;
+  box-shadow: 0 0 15px var(--neon-pink);
+}
+
+/* ===== Token Card ===== */
+.token-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: 16px;
+  padding: 1.3rem;
+  padding-left: 3.2rem;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.token-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.token-card:hover {
+  border-color: var(--neon-purple);
+  box-shadow: 0 0 25px rgba(180, 0, 255, 0.4);
+  transform: translateY(-3px);
+}
+
+.token-card:hover::before {
+  opacity: 1;
+}
+
+.token-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.token-service {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.token-type {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.type-API-Token {
+  background: rgba(0, 240, 255, 0.15);
+  color: var(--neon-cyan);
+  border: 1px solid var(--neon-cyan);
+}
+
+.type-API-Key {
+  background: rgba(0, 255, 136, 0.15);
+  color: var(--neon-green);
+  border: 1px solid var(--neon-green);
+}
+
+.type-Secret {
+  background: rgba(180, 0, 255, 0.15);
+  color: var(--neon-purple);
+  border: 1px solid var(--neon-purple);
+}
+
+.type-Password {
+  background: rgba(255, 234, 0, 0.15);
+  color: var(--neon-yellow);
+  border: 1px solid var(--neon-yellow);
+}
+
+.type-Webhook {
+  background: rgba(255, 0, 170, 0.15);
+  color: var(--neon-pink);
+  border: 1px solid var(--neon-pink);
+}
+
+.token-value {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.08);
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  margin: 0.5rem 0;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.token-value:hover {
+  background: rgba(0, 240, 255, 0.15);
+}
+
+.token-value.hidden {
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+}
+
+.token-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.token-info div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.token-info a {
+  color: var(--neon-cyan);
+  text-decoration: none;
+}
+
+.token-info a:hover {
+  text-decoration: underline;
+}
+
+.neon-cyan { color: var(--neon-cyan); }
+.neon-purple { color: var(--neon-purple); }
+
+/* ===== Chat ===== */
 .chat-section {
   margin: 1rem 2rem 2rem;
   background: var(--bg-card);
@@ -329,6 +516,9 @@ body {
   max-width: 75%;
   line-height: 1.6;
   font-size: 0.95rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .msg.user .msg-bubble {
@@ -359,10 +549,11 @@ body {
   box-shadow: 0 0 15px var(--border-glow);
 }
 
+/* ===== Modal ===== */
 .modal {
   display: none;
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
+  inset: 0;
   background: rgba(0, 0, 0, 0.8);
   backdrop-filter: blur(5px);
   z-index: 100;
@@ -383,6 +574,8 @@ body {
   width: 100%;
   max-width: 450px;
   box-shadow: 0 0 40px var(--border-glow);
+  max-height: 90vh;
+  overflow-y: auto;
 }
 
 .modal-header {
@@ -403,7 +596,8 @@ body {
 }
 
 .modal-body input,
-.modal-body select {
+.modal-body select,
+.modal-body textarea {
   padding: 0.8rem 1rem;
   background: var(--bg-primary);
   border: 1px solid var(--border-glow);
@@ -415,9 +609,15 @@ body {
 }
 
 .modal-body input:focus,
-.modal-body select:focus {
+.modal-body select:focus,
+.modal-body textarea:focus {
   border-color: var(--neon-cyan);
   box-shadow: 0 0 15px var(--border-glow);
+}
+
+.modal-body textarea {
+  min-height: 100px;
+  resize: vertical;
 }
 
 .loading {
@@ -426,23 +626,6 @@ body {
   padding: 2rem;
   grid-column: 1 / -1;
 }
-
-@media (max-width: 768px) {
-  .header { padding: 1rem; }
-  .logo-text { font-size: 1.1rem; }
-  .stats { padding: 1rem; grid-template-columns: repeat(2, 1fr); }
-  .stat-value { font-size: 1.5rem; }
-  .search-bar { padding: 0 1rem 1rem; }
-  .accounts-grid { padding: 0 1rem 1rem; grid-template-columns: 1fr; }
-  .chat-section { margin: 0 1rem 1rem; }
-  .chat-input-row { flex-direction: column; }
-  .msg-bubble { max-width: 85%; }
-}
-
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--bg-primary); }
-::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--neon-purple); }
 
 /* ===== Tabs ===== */
 .tabs {
@@ -489,192 +672,23 @@ body {
   display: block;
 }
 
-/* ===== Delete Button ===== */
-.account-delete {
-  position: absolute;
-  top: 0.8rem;
-  left: 0.8rem;
-  background: rgba(255, 0, 170, 0.15);
-  border: 1px solid var(--neon-pink);
-  color: var(--neon-pink);
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-}
-
-.account-delete:hover {
-  background: var(--neon-pink);
-  color: #000;
-  box-shadow: 0 0 15px var(--neon-pink);
-}
-
-/* ===== Token Card ===== */
-.token-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-glow);
-  border-radius: 16px;
-  padding: 1.3rem;
-  transition: all 0.3s;
-  position: relative;
-  overflow: hidden;
-}
-
-.token-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.token-card:hover {
-  border-color: var(--neon-purple);
-  box-shadow: 0 0 25px rgba(180, 0, 255, 0.4);
-  transform: translateY(-3px);
-}
-
-.token-card:hover::before {
-  opacity: 1;
-}
-
-.token-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 0.8rem;
-}
-
-.token-service {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.token-type {
-  padding: 0.3rem 0.8rem;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.type-API-Token {
-  background: rgba(0, 240, 255, 0.15);
-  color: var(--neon-cyan);
-  border: 1px solid var(--neon-cyan);
-}
-
-.type-API-Key {
-  background: rgba(0, 255, 136, 0.15);
-  color: var(--neon-green);
-  border: 1px solid var(--neon-green);
-}
-
-.type-Secret {
-  background: rgba(180, 0, 255, 0.15);
-  color: var(--neon-purple);
-  border: 1px solid var(--neon-purple);
-}
-
-.type-Password {
-  background: rgba(255, 234, 0, 0.15);
-  color: var(--neon-yellow);
-  border: 1px solid var(--neon-yellow);
-}
-
-.type-Webhook {
-  background: rgba(255, 0, 170, 0.15);
-  color: var(--neon-pink);
-  border: 1px solid var(--neon-pink);
-}
-
-.token-value {
-  font-family: monospace;
-  font-size: 0.85rem;
-  color: var(--neon-cyan);
-  background: rgba(0, 240, 255, 0.08);
-  padding: 0.5rem 0.8rem;
-  border-radius: 8px;
-  margin: 0.5rem 0;
-  word-break: break-all;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.token-value:hover {
-  background: rgba(0, 240, 255, 0.15);
-}
-
-.token-value.hidden {
-  color: var(--text-secondary);
-  letter-spacing: 2px;
-}
-
-.token-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  margin-top: 0.5rem;
-}
-
-.token-info div {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.neon-cyan {
-  color: var(--neon-cyan);
-}
-
-.neon-purple {
-  color: var(--neon-purple);
-}
-
-/* ===== Modal Dynamic ===== */
-.modal-body input,
-.modal-body select,
-.modal-body textarea {
-  padding: 0.8rem 1rem;
-  background: var(--bg-primary);
-  border: 1px solid var(--border-glow);
-  border-radius: 10px;
-  color: var(--text-primary);
-  font-size: 0.95rem;
-  outline: none;
-  font-family: 'Cairo', sans-serif;
-}
-
-.modal-body input:focus,
-.modal-body select:focus,
-.modal-body textarea:focus {
-  border-color: var(--neon-cyan);
-  box-shadow: 0 0 15px var(--border-glow);
-}
-
-.modal-body textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-/* ===== Mobile Tabs ===== */
+/* ===== Responsive ===== */
 @media (max-width: 768px) {
-  .tabs {
-    padding: 1rem 1rem 0;
-  }
-  .tab {
-    padding: 0.6rem 1rem;
-    font-size: 0.85rem;
-  }
+  .header { padding: 1rem; }
+  .logo-text { font-size: 1.1rem; }
+  .stats { padding: 1rem; grid-template-columns: repeat(2, 1fr); }
+  .stat-value { font-size: 1.5rem; }
+  .search-bar { padding: 0 1rem 1rem; }
+  .accounts-grid { padding: 0 1rem 1rem; grid-template-columns: 1fr; }
+  .chat-section { margin: 0 1rem 1rem; }
+  .chat-input-row { flex-direction: column; }
+  .msg-bubble { max-width: 85%; }
+  .tabs { padding: 1rem 1rem 0; }
+  .tab { padding: 0.6rem 1rem; font-size: 0.85rem; }
+  .account-card, .token-card { padding-left: 3rem; }
 }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--neon-purple); }
