@@ -18,37 +18,85 @@
   </div>
   <div class="header-actions">
     <button class="btn-icon" id="refreshBtn" title="تحديث">🔄</button>
-    <button class="btn-neon" id="addBtn">+ حساب جديد</button>
+    <button class="btn-neon" id="addBtn">+ جديد</button>
   </div>
 </header>
 
-<section class="stats">
-  <div class="stat-card">
-    <div class="stat-value" id="statTotal">0</div>
-    <div class="stat-label">كل الحسابات</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-value neon-green" id="statActive">0</div>
-    <div class="stat-label">Active</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-value neon-yellow" id="statSoon">0</div>
-    <div class="stat-label">تجديد قريب</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-value neon-pink" id="statCost">$0</div>
-    <div class="stat-label">إجمالي شهري</div>
-  </div>
-</section>
+<!-- Tabs -->
+<nav class="tabs">
+  <button class="tab active" data-tab="accounts">
+    📊 <span>الحسابات</span>
+  </button>
+  <button class="tab" data-tab="tokens">
+    🔑 <span>التوكينات</span>
+  </button>
+</nav>
 
-<div class="search-bar">
-  <input type="text" id="searchInput" placeholder="🔍 ابحث عن خدمة، إيميل، أو موقع...">
+<!-- ===== TAB: Accounts ===== -->
+<div class="tab-content active" id="tab-accounts">
+
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-value" id="statTotal">0</div>
+      <div class="stat-label">كل الحسابات</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value neon-green" id="statActive">0</div>
+      <div class="stat-label">Active</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value neon-yellow" id="statSoon">0</div>
+      <div class="stat-label">تجديد قريب</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value neon-pink" id="statCost">$0</div>
+      <div class="stat-label">إجمالي شهري</div>
+    </div>
+  </section>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="🔍 ابحث عن خدمة، إيميل، أو موقع...">
+  </div>
+
+  <section class="accounts-grid" id="accountsGrid">
+    <div class="loading">جاري التحميل...</div>
+  </section>
+
 </div>
 
-<section class="accounts-grid" id="accountsGrid">
-  <div class="loading">جاري التحميل...</div>
-</section>
+<!-- ===== TAB: Tokens ===== -->
+<div class="tab-content" id="tab-tokens">
 
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-value" id="statTokensTotal">0</div>
+      <div class="stat-label">كل التوكينات</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value neon-cyan" id="statApiTokens">0</div>
+      <div class="stat-label">API Token</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value neon-green" id="statApiKeys">0</div>
+      <div class="stat-label">API Key</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value neon-purple" id="statSecrets">0</div>
+      <div class="stat-label">Secret</div>
+    </div>
+  </section>
+
+  <div class="search-bar">
+    <input type="text" id="tokenSearchInput" placeholder="🔍 ابحث عن خدمة، إيميل، أو ملاحظة...">
+  </div>
+
+  <section class="accounts-grid" id="tokensGrid">
+    <div class="loading">جاري التحميل...</div>
+  </section>
+
+</div>
+
+<!-- ===== Chat (مشترك) ===== -->
 <section class="chat-section">
   <div class="chat-header">
     <span>💬 شات مع زكي</span>
@@ -66,25 +114,15 @@
   </div>
 </section>
 
+<!-- ===== Modal (مشترك) ===== -->
 <div class="modal" id="modal">
   <div class="modal-content">
     <div class="modal-header">
-      <h3 id="modalTitle">حساب جديد</h3>
+      <h3 id="modalTitle">جديد</h3>
       <button class="btn-icon" id="closeModal">✕</button>
     </div>
-    <div class="modal-body">
-      <input type="text" id="fService" placeholder="اسم الخدمة (مثال: Netflix)">
-      <input type="email" id="fEmail" placeholder="الإيميل">
-      <select id="fStatus">
-        <option value="Active">Active</option>
-        <option value="Trial">Trial</option>
-        <option value="Paused">Paused</option>
-        <option value="Canceled">Canceled</option>
-      </select>
-      <input type="date" id="fRenewal" placeholder="تاريخ التجديد">
-      <input type="number" id="fCost" placeholder="التكلفة" step="0.01">
-      <input type="url" id="fWebsite" placeholder="رابط الموقع">
-      <button class="btn-neon" id="saveAccount">حفظ</button>
+    <div class="modal-body" id="modalBody">
+      <!-- المحتوى بيتغير حسب التاب -->
     </div>
   </div>
 </div>
